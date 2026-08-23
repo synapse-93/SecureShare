@@ -6,3 +6,34 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum SecurityRecipe {
+  QUICK
+  SECURE
+  NUCLEAR
+}
+
+enum CapsuleStatus {
+  ACTIVE
+  VIEW_LIMIT_REACHED
+  EXPIRED
+  BURNED
+}
+
+model Capsule {
+  id               String         @id @default(uuid())
+  ciphertext       String
+  nonce            String
+  algorithm        String
+  recipe           SecurityRecipe
+  createdAt        DateTime       @default(now())
+  expiresAt        DateTime
+  maxViews         Int
+  currentViews     Int            @default(0)
+  requiresPassword Boolean
+  burnAfterRead    Boolean
+  status           CapsuleStatus  @default(ACTIVE)
+
+  @@index([status])
+  @@index([expiresAt])
+}
