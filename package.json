@@ -1,0 +1,23 @@
+{
+  "name": "secureshare",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:frontend": "pnpm --filter @secureshare/frontend dev",
+    "dev:backend": "pnpm --filter @secureshare/backend dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "tsc -p packages/shared/tsconfig.json --noEmit && tsc -p apps/frontend/tsconfig.json --noEmit && tsc -p apps/backend/tsconfig.json --noEmit && tsc -p cli/tsconfig.json --noEmit",
+    "test:unit": "vitest run tests/unit --passWithNoTests",
+    "test:integration": "vitest run tests/integration --passWithNoTests",
+    "test:e2e": "playwright test tests/e2e --pass-with-no-tests"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
