@@ -38,7 +38,10 @@ export function createShareLink(domain: string, capsuleId: string, decryptionKey
     throw new ShareLinkError("Decryption key is required.");
   }
 
-  const baseUrl = new URL(`https://${normalizedDomain}`);
+  const protocol = /^https?:\/\//i.test(domain.trim())
+    ? domain.trim().match(/^https?:\/\//i)?.[0] ?? "https://"
+    : "https://";
+  const baseUrl = new URL(`${protocol}${normalizedDomain}`);
   baseUrl.pathname = `/share/${encodeURIComponent(normalizedCapsuleId)}`;
   baseUrl.hash = `#${encodeURIComponent(normalizedKey)}`;
 

@@ -92,7 +92,6 @@ export const capsuleCreationRequestSchema = z
     ttlSeconds: z.number().int().positive(),
     maxViews: z.number().int().positive(),
     requiresPassword: z.boolean(),
-    passwordVerifier: z.string().trim().min(1).optional(),
     burnAfterRead: z.boolean(),
   })
   .superRefine((request, ctx) => {
@@ -112,15 +111,6 @@ export const capsuleCreationRequestSchema = z
         });
       }
     }
-
-    if (request.requiresPassword && !request.passwordVerifier) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["passwordVerifier"],
-        message: "Password verifier is required when requiresPassword is true.",
-      });
-    }
-
   });
 
 export const capsuleResponseSchema = z.object({

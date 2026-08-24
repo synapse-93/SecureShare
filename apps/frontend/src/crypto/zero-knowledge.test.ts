@@ -190,9 +190,11 @@ describe("zero-knowledge encryption orchestration", () => {
       throw new Error("Expected password fragment");
     }
 
+    // Tamper the first character of the salt (guaranteed to change meaningful bits,
+    // unlike the last character of a base64url string where low bits may be padding).
     const tampered = {
       ...fragment,
-      salt: fragment.salt.slice(0, -1) + (fragment.salt.at(-1) === "A" ? "B" : "A"),
+      salt: (fragment.salt.charAt(0) === "A" ? "B" : "A") + fragment.salt.slice(1),
     };
 
     await expect(

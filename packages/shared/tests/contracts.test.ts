@@ -104,7 +104,6 @@ describe("capsule creation schema", () => {
         ttlSeconds: 900,
         maxViews: 1,
         requiresPassword: true,
-        passwordVerifier: "password-verifier",
         burnAfterRead: true,
       }),
     ).toMatchObject({ recipe: "NUCLEAR" });
@@ -140,7 +139,6 @@ describe("capsule creation schema", () => {
         ttlSeconds: 901,
         maxViews: 1,
         requiresPassword: true,
-        passwordVerifier: "password-verifier",
         burnAfterRead: true,
       }),
     ).toThrow();
@@ -176,23 +174,22 @@ describe("capsule creation schema", () => {
         ttlSeconds: 60,
         maxViews: 2,
         requiresPassword: true,
-        passwordVerifier: "password-verifier",
         burnAfterRead: true,
       }),
     ).toThrow();
   });
 
-  it("rejects requiresPassword=true without passwordVerifier", () => {
-    expect(() =>
+  it("accepts password-protected capsules without a server-side verifier", () => {
+    expect(
       capsuleCreationRequestSchema.parse({
         encryptedPayload: validEncryptedPayload,
-        recipe: "QUICK",
-        ttlSeconds: 60,
-        maxViews: 2,
+        recipe: "NUCLEAR",
+        ttlSeconds: 900,
+        maxViews: 1,
         requiresPassword: true,
-        burnAfterRead: false,
+        burnAfterRead: true,
       }),
-    ).toThrow();
+    ).toMatchObject({ recipe: "NUCLEAR" });
   });
 
   it("rejects invalid NUCLEAR password, burn, and view combinations", () => {
@@ -203,7 +200,6 @@ describe("capsule creation schema", () => {
         ttlSeconds: 900,
         maxViews: 1,
         requiresPassword: false,
-        passwordVerifier: "password-verifier",
         burnAfterRead: true,
       }),
     ).toThrow();
@@ -215,7 +211,6 @@ describe("capsule creation schema", () => {
         ttlSeconds: 900,
         maxViews: 1,
         requiresPassword: true,
-        passwordVerifier: "password-verifier",
         burnAfterRead: false,
       }),
     ).toThrow();
@@ -227,7 +222,6 @@ describe("capsule creation schema", () => {
         ttlSeconds: 900,
         maxViews: 2,
         requiresPassword: true,
-        passwordVerifier: "password-verifier",
         burnAfterRead: true,
       }),
     ).toThrow();
@@ -332,6 +326,12 @@ describe("share links", () => {
   it("creates a share URL in the required format", () => {
     expect(createShareLink("example.com", "capsule-123", "decryption-key")).toBe(
       "https://example.com/share/capsule-123#decryption-key",
+    );
+  });
+
+  it("preserves the explicit scheme for local dev origins", () => {
+    expect(createShareLink("http://localhost:5173", "capsule-123", "decryption-key")).toBe(
+      "http://localhost:5173/share/capsule-123#decryption-key",
     );
   });
 

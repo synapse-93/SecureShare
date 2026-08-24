@@ -2,26 +2,28 @@ export const SECURITY_RECIPE_VALUES = ["QUICK", "SECURE", "NUCLEAR"] as const;
 
 export type SecurityRecipe = (typeof SECURITY_RECIPE_VALUES)[number];
 
+/**
+ * The server-visible encrypted payload.
+ * MUST contain only ciphertext, nonce, and algorithm identifier.
+ * Client-side decryption material (DEK, KEK, wrapped key, salt, KDF params,
+ * URL fragment) MUST NOT appear here.
+ */
 export type EncryptedPayload = {
   ciphertext: string;
-  iv?: string;
-  nonce?: string;
-  salt: string;
-  authTag?: string;
-  algorithm: string;
-  kdf?: {
-    name: string;
-    params?: Record<string, string | number | boolean>;
-  };
+  nonce: string;
+  algorithm: "AES-GCM-256";
 };
 
+/**
+ * Fields sent to the server when creating a capsule.
+ * The URL fragment (decryption key material) is NEVER part of this type.
+ */
 export type CapsuleCreationRequest = {
   encryptedPayload: EncryptedPayload;
   recipe: SecurityRecipe;
   ttlSeconds: number;
   maxViews: number;
   requiresPassword: boolean;
-  passwordVerifier?: string;
   burnAfterRead: boolean;
 };
 

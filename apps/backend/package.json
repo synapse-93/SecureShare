@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@fastify/cors": "^11.3.0",
     "@prisma/client": "^6.14.0",
     "@secureshare/shared": "workspace:*",
     "fastify": "^5.5.0",

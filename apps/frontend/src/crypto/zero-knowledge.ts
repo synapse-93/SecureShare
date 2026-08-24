@@ -255,3 +255,30 @@ export async function decryptFromShare(
 }
 
 export const parseShareFragment = decodeFragment;
+
+/**
+ * Validates `password` against the wrapped key stored in a password-mode
+ * share fragment WITHOUT consuming the capsule (no server call).
+ *
+ * Returns `true` when the fragment is plain-mode (no password required) or
+ * when the password correctly unwraps the DEK.
+ * Returns `false` when the password is wrong.
+ */
+export async function verifyFragmentPassword(
+  fragment: string,
+  password: string,
+): Promise<boolean> {
+  try {
+    const decoded = decodeFragment(fragment);
+    if (decoded.mode !== "password") return true;
+
+    const wrappedKey = decodeBase64UrlField(decoded.wrappedKey, "wrappedKey");
+    const wrapNonce = decodeBase64UrlField(decoded.wrapNonce, "wrapNonce");
+    const salt = decodeBase64UrlField(decoded.salt, "salt");
+    const kek = await deriveKeyFromPassword(password, salt);
+    await decryptBinaryBytes(wrappedKey, kek, wrapNonce);
+    return true;
+  } catch {
+    return false;
+  }
+}
