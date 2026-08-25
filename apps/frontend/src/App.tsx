@@ -3,29 +3,47 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useDarkMode } from "./hooks/useDarkMode.js";
 import { useHistory } from "./hooks/useHistory.js";
+import { NavBar } from "./components/NavBar.js";
 import { HomePage } from "./components/HomePage.js";
 import { CreatePage } from "./components/CreatePage.js";
+import { SecretsPage } from "./components/SecretsPage.js";
+import { HowItWorksPage } from "./components/HowItWorksPage.js";
+import { AboutPage } from "./components/AboutPage.js";
 import { CapsuleView } from "./components/CapsuleView.js";
-import { HistoryPage } from "./components/HistoryPage.js";
-import { VeilMotif } from "./components/VeilMotif.js";
+import { FlowerDecoration } from "./components/FlowerDecoration.js";
+import { BeeDecoration } from "./components/BeeDecoration.js";
 
 // ---------------------------------------------------------------------------
 // Routing
 // ---------------------------------------------------------------------------
 
-type Page = "home" | "create" | "history" | "share";
+type Page = "home" | "create" | "secrets" | "howItWorks" | "about" | "share";
 
 const SHARE_RE = /^\/share\/[^/?#]+\/?$/i;
 
 function detectPage(): Page {
   const path = window.location.pathname;
-  if (SHARE_RE.test(path))        return "share";
-  if (/^\/create\/?$/i.test(path)) return "create";
-  if (/^\/history\/?$/i.test(path)) return "history";
+  if (SHARE_RE.test(path))                return "share";
+  if (/^\/create\/?$/i.test(path))        return "create";
+  if (/^\/secrets\/?$/i.test(path))       return "secrets";
+  if (/^\/history\/?$/i.test(path))       return "secrets"; // backward compat
+  if (/^\/how-?it-?works\/?$/i.test(path)) return "howItWorks";
+  if (/^\/about\/?$/i.test(path))         return "about";
   return "home";
 }
 
-function useRouter(): { page: Page; navigate: (to: Page) => void } {
+function pageToPath(p: Page): string {
+  switch (p) {
+    case "create":     return "/create";
+    case "secrets":    return "/secrets";
+    case "howItWorks": return "/how-it-works";
+    case "about":      return "/about";
+    case "share":      return window.location.pathname;
+    default:           return "/";
+  }
+}
+
+function useRouter() {
   const [page, setPage] = useState<Page>(detectPage);
 
   useEffect(() => {
@@ -35,13 +53,7 @@ function useRouter(): { page: Page; navigate: (to: Page) => void } {
   }, []);
 
   function navigate(to: Page): void {
-    const paths: Record<Page, string> = {
-      home: "/",
-      create: "/create",
-      history: "/history",
-      share: window.location.pathname,
-    };
-    window.history.pushState({}, "", paths[to]);
+    window.history.pushState({}, "", pageToPath(to));
     setPage(to);
   }
 
@@ -49,69 +61,58 @@ function useRouter(): { page: Page; navigate: (to: Page) => void } {
 }
 
 // ---------------------------------------------------------------------------
-// Nav
+// Share / recipient layout
 // ---------------------------------------------------------------------------
 
-type NavProps = {
-  page: Page;
-  navigate: (to: Page) => void;
-  dark: boolean;
-  onToggleDark: () => void;
-};
-
-function Nav({ page, navigate, dark, onToggleDark }: NavProps) {
-  const tabs: { id: Page; label: string }[] = [
-    { id: "home",    label: "Home" },
-    { id: "create",  label: "Create" },
-    { id: "history", label: "History" },
-  ];
-
+function ShareLayout({ dark, onToggleDark }: { dark: boolean; onToggleDark: () => void }) {
   return (
-    <header
-      className="sticky top-0 z-50 backdrop-blur-sm"
-      style={{ backgroundColor: "color-mix(in srgb, var(--color-veil-bg) 90%, transparent)", borderBottom: "1px solid var(--color-veil-border)" }}
+    <div
+      className="min-h-screen flex flex-col"
+      style={{ backgroundColor: "var(--color-veil-bg)" }}
     >
-      <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
-        {/* Logo */}
-        <button
-          type="button"
-          onClick={() => { navigate("home"); }}
-          className="font-serif text-xl font-semibold tracking-tight focus-veil rounded"
-          style={{ fontFamily: "var(--font-serif)", color: "var(--color-veil-ink)", letterSpacing: "-0.02em" }}
+      {/* Minimal header */}
+      <header
+        className="sticky top-0 z-50 flex items-center justify-between px-8"
+        style={{
+          height: "60px",
+          borderBottom: "1px solid var(--color-veil-border)",
+          backgroundColor: "color-mix(in srgb, var(--color-veil-bg) 92%, transparent)",
+          backdropFilter: "blur(12px)",
+        }}
+      >
+        <a
+          href="/"
+          className="flex items-center gap-2 focus-veil rounded"
           aria-label="Veil home"
         >
-          Veil
-        </button>
+          <svg viewBox="0 0 28 28" fill="none" className="w-7 h-7" aria-hidden="true">
+            <defs>
+              <radialGradient id="sl-grad" cx="40%" cy="35%" r="60%">
+                <stop offset="0%" stopColor="#E8A050" />
+                <stop offset="100%" stopColor="#C06020" />
+              </radialGradient>
+            </defs>
+            {[0, 60, 120, 180, 240, 300].map((r) => (
+              <g key={r} transform={`rotate(${r},14,14)`}>
+                <ellipse cx="14" cy="7" rx="3" ry="5.5" fill="url(#sl-grad)" opacity="0.85" />
+              </g>
+            ))}
+            <circle cx="14" cy="14" r="4.5" fill="url(#sl-grad)" />
+          </svg>
+          <span
+            className="font-semibold"
+            style={{ fontFamily: "var(--font-serif)", fontSize: "1.1rem", color: "var(--color-veil-ink)" }}
+          >
+            VEIL
+          </span>
+        </a>
 
-        {/* Tabs */}
-        <nav className="flex items-center gap-0.5" role="navigation" aria-label="Main navigation">
-          {tabs.map(({ id, label }) => {
-            const active = page === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => { navigate(id); }}
-                className="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 focus-veil"
-                style={{
-                  backgroundColor: active ? "var(--color-veil-subtle)" : "transparent",
-                  color: active ? "var(--color-veil-ink)" : "var(--color-veil-muted)",
-                }}
-                aria-current={active ? "page" : undefined}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Dark mode toggle */}
         <button
           type="button"
           onClick={onToggleDark}
-          className="w-8 h-8 flex items-center justify-center rounded-lg transition-colors focus-veil"
-          style={{ color: "var(--color-veil-muted)", backgroundColor: "transparent" }}
-          aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+          className="w-8 h-8 flex items-center justify-center rounded-lg focus-veil"
+          style={{ color: "var(--color-veil-muted)" }}
+          aria-label={dark ? "Light mode" : "Dark mode"}
         >
           {dark ? (
             <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4" stroke="currentColor" strokeWidth="1.5">
@@ -123,97 +124,70 @@ function Nav({ page, navigate, dark, onToggleDark }: NavProps) {
             </svg>
           )}
         </button>
-      </div>
-    </header>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Share layout — used for /share/:id (no nav, minimal)
-// ---------------------------------------------------------------------------
-
-function ShareLayout({ dark, onToggleDark }: { dark: boolean; onToggleDark: () => void }) {
-  return (
-    <div className="min-h-screen" style={{ backgroundColor: "var(--color-veil-bg)" }}>
-      {/* Minimal header */}
-      <header
-        className="sticky top-0 z-50 backdrop-blur-sm"
-        style={{ backgroundColor: "color-mix(in srgb, var(--color-veil-bg) 88%, transparent)", borderBottom: "1px solid var(--color-veil-border)" }}
-      >
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <a
-            href="/"
-            className="font-serif text-xl font-semibold tracking-tight focus-veil rounded"
-            style={{ fontFamily: "var(--font-serif)", color: "var(--color-veil-ink)" }}
-          >
-            Veil
-          </a>
-          <button
-            type="button"
-            onClick={onToggleDark}
-            className="w-8 h-8 flex items-center justify-center rounded-lg transition-colors focus-veil"
-            style={{ color: "var(--color-veil-muted)" }}
-            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-          >
-            {dark ? (
-              <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4" stroke="currentColor" strokeWidth="1.5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-              </svg>
-            )}
-          </button>
-        </div>
       </header>
 
-      {/* Recipient card */}
-      <main className="max-w-lg mx-auto px-5 py-10">
-        <p className="text-xs font-semibold tracking-[0.16em] uppercase mb-2 text-center" style={{ color: "var(--color-veil-ember)" }}>
-          Someone sent you a Veil
-        </p>
-        <h1 className="font-serif text-2xl text-center mb-8" style={{ fontFamily: "var(--font-serif)", color: "var(--color-veil-ink)" }}>
-          Open your secret message
-        </h1>
-
-        {/* Motif */}
+      <main className="flex-1 flex items-center justify-center px-5 py-10 relative overflow-hidden">
+        {/* Flower bottom-right */}
         <div
-          className="flex justify-center mb-6 opacity-[0.08]"
-          style={{ color: "var(--color-veil-ink)" }}
+          className="absolute bottom-0 right-0 pointer-events-none anim-float"
+          style={{ width: "200px", opacity: dark ? 0.3 : 0.55 }}
         >
-          <VeilMotif className="w-20 h-20" />
+          <FlowerDecoration />
+        </div>
+        {/* Bee top-right */}
+        <div className="absolute top-8 right-16 pointer-events-none">
+          <BeeDecoration size={44} />
         </div>
 
-        <div className="veil-card p-6 sm:p-8">
+        {/* Card */}
+        <div
+          className="glass-card anim-scale-in relative z-10"
+          style={{ width: "100%", maxWidth: "420px", padding: "2rem" }}
+        >
+          {/* Header */}
+          <div className="text-center mb-7">
+            <p
+              className="text-xs font-semibold uppercase tracking-widest mb-2"
+              style={{ color: "var(--color-veil-ember)" }}
+            >
+              Someone shared a Veil with you
+            </p>
+            <h1
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "1.5rem",
+                color: "var(--color-veil-ink)",
+              }}
+            >
+              Open your secret
+            </h1>
+          </div>
+
           <CapsuleView />
         </div>
-
-        <p className="mt-6 text-center text-xs" style={{ color: "var(--color-veil-muted)" }}>
-          🔐 Decryption happens in your browser — Veil never sees your message.
-        </p>
       </main>
+
+      <footer
+        className="py-4 text-center text-xs"
+        style={{ color: "var(--color-veil-muted)", borderTop: "1px solid var(--color-veil-border)" }}
+      >
+        🔐 Decryption happens in your browser — Veil never sees your message.
+      </footer>
     </div>
   );
 }
 
 // ---------------------------------------------------------------------------
-// Footer
+// App footer
 // ---------------------------------------------------------------------------
 
-function Footer() {
+function AppFooter() {
   return (
     <footer
-      className="border-t mt-16 px-6 py-8 text-center text-xs"
-      style={{ borderColor: "var(--color-veil-border)", color: "var(--color-veil-muted)" }}
+      className="mt-12 px-8 py-6 text-xs text-center"
+      style={{ borderTop: "1px solid var(--color-veil-border)", color: "var(--color-veil-muted)" }}
     >
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <span style={{ fontFamily: "var(--font-serif)", color: "var(--color-veil-ink)", fontSize: "0.9rem" }}>Veil</span>
-        <span className="hidden sm:inline opacity-30">·</span>
-        <span>All encryption happens in your browser.</span>
-        <span className="hidden sm:inline opacity-30">·</span>
-        <span>The server never sees your plaintext.</span>
-      </div>
+      Veil · All encryption happens in your browser · The server never sees your plaintext
     </footer>
   );
 }
@@ -227,27 +201,50 @@ function App() {
   const { dark, toggle: toggleDark } = useDarkMode();
   const { entries, addEntry, clearHistory } = useHistory();
 
+  // Remove by ID helper — not in original hook but useful for UX
+  function removeById(id: string) {
+    const filtered = entries.filter((e) => e.id !== id);
+    clearHistory();
+    filtered.forEach((e) => { addEntry(e); });
+  }
+
   if (page === "share") {
     return <ShareLayout dark={dark} onToggleDark={toggleDark} />;
   }
 
   return (
     <div className="min-h-screen" style={{ backgroundColor: "var(--color-veil-bg)" }}>
-      <Nav page={page} navigate={navigate} dark={dark} onToggleDark={toggleDark} />
+      <NavBar
+        page={page}
+        navigate={(to) => { navigate(to as Page); }}
+        dark={dark}
+        onToggleDark={toggleDark}
+      />
 
       <main id="main-content">
         {page === "home" && (
-          <HomePage onNavigate={navigate} />
+          <HomePage
+            onNavigate={(to) => { navigate(to as Page); }}
+          />
         )}
         {page === "create" && (
-          <CreatePage addToHistory={addEntry} />
+          <CreatePage
+            addToHistory={addEntry}
+            onNavigate={(to) => { navigate(to as Page); }}
+          />
         )}
-        {page === "history" && (
-          <HistoryPage entries={entries} onClear={clearHistory} />
+        {page === "secrets" && (
+          <SecretsPage
+            entries={entries}
+            onClear={clearHistory}
+            onRemove={(id) => { removeById(id); }}
+          />
         )}
+        {page === "howItWorks" && <HowItWorksPage />}
+        {page === "about" && <AboutPage />}
       </main>
 
-      {page !== "home" && <Footer />}
+      {page !== "home" && page !== "create" && <AppFooter />}
     </div>
   );
 }
@@ -257,7 +254,6 @@ function App() {
 // ---------------------------------------------------------------------------
 
 const root = document.getElementById("root");
-
 if (root) {
   createRoot(root).render(
     <StrictMode>

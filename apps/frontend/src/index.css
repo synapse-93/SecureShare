@@ -1,48 +1,45 @@
 @import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap");
 
-/* Class-based dark mode — add .dark to <html> */
+/* Class-based dark mode */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ── Veil Design Tokens ─────────────────────────────────────────────────── */
+/* ── Design Tokens ──────────────────────────────────────────────────────── */
 
 @theme {
-  /* Palette */
-  --color-veil-bg:         #FAF7F2;
-  --color-veil-surface:    #FFFFFF;
-  --color-veil-subtle:     #F3EEE6;
-  --color-veil-border:     #E5DDD0;
-  --color-veil-ink:        #1A1512;
-  --color-veil-muted:      #7C7168;
-  --color-veil-ember:      #C05621;
-  --color-veil-ember-dim:  #FEF0E6;
-  --color-veil-danger:     #B91C1C;
-  --color-veil-danger-dim: #FEE2E2;
-  --color-veil-success:    #15803D;
-  --color-veil-success-dim:#DCFCE7;
+  --color-veil-bg:          #F8F5EE;
+  --color-veil-surface:     #FFFFFF;
+  --color-veil-subtle:      #F0EAE0;
+  --color-veil-border:      #E2D8CC;
+  --color-veil-ink:         #1E1B16;
+  --color-veil-muted:       #7A7068;
+  --color-veil-ember:       #C86020;
+  --color-veil-ember-dim:   #FDF0E6;
+  --color-veil-danger:      #B91C1C;
+  --color-veil-danger-dim:  #FEE2E2;
+  --color-veil-success:     #15803D;
+  --color-veil-success-dim: #DCFCE7;
 
-  /* Typography */
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans:  "Inter", system-ui, -apple-system, sans-serif;
 }
 
-/* Dark mode — CSS custom property cascade */
 .dark {
-  --color-veil-bg:         #141009;
-  --color-veil-surface:    #1C1712;
-  --color-veil-subtle:     #231D14;
-  --color-veil-border:     #302820;
-  --color-veil-ink:        #F0EAE0;
-  --color-veil-muted:      #9C8E7E;
-  --color-veil-ember:      #D97706;
-  --color-veil-ember-dim:  #1F1305;
-  --color-veil-danger:     #EF4444;
-  --color-veil-danger-dim: #450A0A;
-  --color-veil-success:    #22C55E;
-  --color-veil-success-dim:#052E16;
+  --color-veil-bg:          #18150D;
+  --color-veil-surface:     #231E14;
+  --color-veil-subtle:      #2C2518;
+  --color-veil-border:      #3A3025;
+  --color-veil-ink:         #F2EAE0;
+  --color-veil-muted:       #9C8E7E;
+  --color-veil-ember:       #D97520;
+  --color-veil-ember-dim:   #251505;
+  --color-veil-danger:      #EF4444;
+  --color-veil-danger-dim:  #450A0A;
+  --color-veil-success:     #22C55E;
+  --color-veil-success-dim: #052E16;
 }
 
-/* ── Base ───────────────────────────────────────────────────────────────── */
+/* ── Reset & Base ────────────────────────────────────────────────────────── */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -53,70 +50,371 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(192, 86, 33, 0.07), transparent 28%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-veil-bg) 96%, white) 0%, var(--color-veil-bg) 100%);
+  background-color: var(--color-veil-bg);
   color: var(--color-veil-ink);
   font-family: var(--font-sans);
   transition: background-color 0.3s ease, color 0.3s ease;
   min-height: 100vh;
 }
 
-.dark body {
-  background:
-    radial-gradient(circle at top left, rgba(217, 119, 6, 0.12), transparent 24%),
-    linear-gradient(180deg, #120d0a 0%, #17120f 100%);
+/* ── Glass Card ──────────────────────────────────────────────────────────── */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 216, 204, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05);
 }
 
-/* ── Keyframes ──────────────────────────────────────────────────────────── */
+.dark .glass-card {
+  background: rgba(35, 30, 20, 0.90);
+  border-color: rgba(58, 48, 37, 0.9);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35), 0 1px 3px rgba(0,0,0,0.25);
+}
+
+/* ── Veil Card (solid) ───────────────────────────────────────────────────── */
+
+.veil-card {
+  background-color: var(--color-veil-surface);
+  border: 1px solid var(--color-veil-border);
+  border-radius: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.04);
+}
+
+.dark .veil-card {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2), 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* ── Primary Button ──────────────────────────────────────────────────────── */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background-color: var(--color-veil-ember);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.18s, transform 0.12s, box-shadow 0.18s;
+  box-shadow: 0 2px 10px rgba(200, 96, 32, 0.28);
+  white-space: nowrap;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: #a84f18;
+  box-shadow: 0 4px 18px rgba(200, 96, 32, 0.38);
+  transform: translateY(-1px);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+.btn-primary:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; transform: none; }
+
+/* ── Ghost Button ────────────────────────────────────────────────────────── */
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  color: var(--color-veil-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-veil-border);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.btn-ghost:hover { background-color: var(--color-veil-subtle); color: var(--color-veil-ink); border-color: var(--color-veil-muted); }
+
+/* ── Input / Textarea ────────────────────────────────────────────────────── */
+
+.veil-input {
+  width: 100%;
+  background-color: var(--color-veil-surface);
+  color: var(--color-veil-ink);
+  border: 1px solid var(--color-veil-border);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.veil-input::placeholder { color: var(--color-veil-muted); opacity: 0.65; }
+.veil-input:focus {
+  border-color: var(--color-veil-ember);
+  box-shadow: 0 0 0 3px var(--color-veil-ember-dim);
+}
+
+.veil-textarea {
+  width: 100%;
+  resize: none;
+  background-color: var(--color-veil-surface);
+  color: var(--color-veil-ink);
+  border: 1px solid var(--color-veil-border);
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.veil-textarea::placeholder { color: var(--color-veil-muted); opacity: 0.6; }
+.veil-textarea:focus {
+  border-color: var(--color-veil-ember);
+  box-shadow: 0 0 0 3px var(--color-veil-ember-dim);
+}
+
+/* glass textarea */
+.glass-textarea {
+  width: 100%;
+  resize: none;
+  background: transparent;
+  color: var(--color-veil-ink);
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem 0;
+  font-size: 0.9375rem;
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  outline: none;
+}
+.glass-textarea::placeholder { color: var(--color-veil-muted); opacity: 0.7; }
+
+/* ── Select ──────────────────────────────────────────────────────────────── */
+
+.veil-select {
+  background-color: var(--color-veil-surface);
+  color: var(--color-veil-ink);
+  border: 1px solid var(--color-veil-border);
+  border-radius: 8px;
+  padding: 0.45rem 2rem 0.45rem 0.75rem;
+  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237A7068' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem;
+  transition: border-color 0.2s;
+}
+.veil-select:focus { border-color: var(--color-veil-ember); outline: none; }
+
+/* ── Focus Ring ──────────────────────────────────────────────────────────── */
+
+.focus-veil:focus-visible {
+  outline: 2px solid var(--color-veil-ember);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Toggle Switch ───────────────────────────────────────────────────────── */
+
+.toggle-track {
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background-color: var(--color-veil-border);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+.toggle-track.on { background-color: var(--color-veil-ember); }
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+.toggle-track.on .toggle-thumb { transform: translateX(18px); }
+
+/* ── Step Indicator ──────────────────────────────────────────────────────── */
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-veil-muted);
+  font-weight: 500;
+}
+.step-item.active { color: var(--color-veil-ember); font-weight: 600; }
+.step-item.done   { color: var(--color-veil-muted); }
+
+.step-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.step-item.active .step-circle {
+  background-color: var(--color-veil-ember);
+  border-color: var(--color-veil-ember);
+  color: white;
+}
+.step-item.done .step-circle {
+  background-color: var(--color-veil-subtle);
+  border-color: var(--color-veil-border);
+  color: var(--color-veil-muted);
+}
+
+.step-sep {
+  width: 24px;
+  height: 1px;
+  background-color: var(--color-veil-border);
+  margin: 0 4px;
+}
+
+/* ── Progress Bar ────────────────────────────────────────────────────────── */
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-veil-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-veil-ember);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
 
 @keyframes veil-fade-up {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes veil-fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-
 @keyframes veil-float {
   0%, 100% { transform: translateY(0) rotate(0deg); }
-  40%       { transform: translateY(-10px) rotate(0.6deg); }
-  70%       { transform: translateY(-5px) rotate(-0.4deg); }
+  40%       { transform: translateY(-10px) rotate(0.8deg); }
+  70%       { transform: translateY(-5px) rotate(-0.5deg); }
 }
-
-@keyframes veil-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+@keyframes veil-bee-float {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  33%       { transform: translateY(-14px) rotate(3deg); }
+  66%       { transform: translateY(-6px) rotate(-1deg); }
 }
-
+@keyframes veil-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes veil-scale-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.96); }
   to   { opacity: 1; transform: scale(1); }
 }
-
 @keyframes veil-slide-down {
   from { opacity: 0; transform: translateY(-8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+@keyframes veil-progress {
+  0%   { width: 0%; }
+  20%  { width: 35%; }
+  60%  { width: 72%; }
+  90%  { width: 88%; }
+  100% { width: 100%; }
+}
+@keyframes veil-wing-beat {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50%       { transform: scaleY(0.7) scaleX(1.1); }
+}
 
-/* ── Animation Classes ──────────────────────────────────────────────────── */
+/* ── Animation Classes ───────────────────────────────────────────────────── */
 
-.anim-fade-up   { animation: veil-fade-up   0.5s ease-out both; }
-.anim-fade-in   { animation: veil-fade-in   0.4s ease-out both; }
-.anim-float     { animation: veil-float     7s ease-in-out infinite; }
-.anim-scale-in  { animation: veil-scale-in  0.35s ease-out both; }
-.anim-slide-down{ animation: veil-slide-down 0.3s ease-out both; }
-.anim-spin      { animation: veil-spin      1.2s linear infinite; }
+.anim-fade-up    { animation: veil-fade-up   0.5s ease-out both; }
+.anim-fade-in    { animation: veil-fade-in   0.4s ease-out both; }
+.anim-float      { animation: veil-float     7s ease-in-out infinite; }
+.anim-bee        { animation: veil-bee-float 4s ease-in-out infinite; }
+.anim-spin       { animation: veil-spin      1.3s linear infinite; }
+.anim-scale-in   { animation: veil-scale-in  0.35s ease-out both; }
+.anim-slide-down { animation: veil-slide-down 0.3s ease-out both; }
 
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
-.delay-500 { animation-delay: 500ms; }
 
-/* ── Reduced Motion ─────────────────────────────────────────────────────── */
+/* ── Security Profile Radio ──────────────────────────────────────────────── */
+
+.profile-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+  border: 1.5px solid transparent;
+}
+.profile-row:hover { background-color: var(--color-veil-subtle); }
+.profile-row.selected {
+  border-color: var(--color-veil-ember);
+  background-color: var(--color-veil-ember-dim);
+}
+.profile-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-veil-border);
+  margin-top: 1px;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background-color 0.15s;
+  position: relative;
+}
+.profile-row.selected .profile-dot {
+  border-color: var(--color-veil-ember);
+  background-color: var(--color-veil-ember);
+}
+.profile-row.selected .profile-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-veil-border); border-radius: 3px; }
+
+/* ── Reduced Motion ──────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -125,167 +423,3 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* ── Convenience Classes ────────────────────────────────────────────────── */
-
-.bg-veil        { background-color: var(--color-veil-bg); }
-.bg-surface     { background-color: var(--color-veil-surface); }
-.bg-subtle      { background-color: var(--color-veil-subtle); }
-.bg-ember       { background-color: var(--color-veil-ember); }
-.bg-ember-dim   { background-color: var(--color-veil-ember-dim); }
-.bg-danger-dim  { background-color: var(--color-veil-danger-dim); }
-.bg-success-dim { background-color: var(--color-veil-success-dim); }
-
-.text-ink     { color: var(--color-veil-ink); }
-.text-muted   { color: var(--color-veil-muted); }
-.text-ember   { color: var(--color-veil-ember); }
-.text-danger  { color: var(--color-veil-danger); }
-.text-success { color: var(--color-veil-success); }
-
-.border-veil  { border-color: var(--color-veil-border); }
-
-/* ── Focus Ring ─────────────────────────────────────────────────────────── */
-
-.focus-veil:focus-visible {
-  outline: 2px solid var(--color-veil-ember);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* ── Veil Card ──────────────────────────────────────────────────────────── */
-
-.veil-card {
-  background-color: color-mix(in srgb, var(--color-veil-surface) 94%, transparent);
-  border: 1px solid rgba(106, 86, 67, 0.18);
-  border-radius: 1.7rem;
-  box-shadow: 0 10px 24px rgba(32, 23, 17, 0.04), 0 1px 0 rgba(255,255,255,0.2) inset;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.dark .veil-card {
-  border-color: rgba(255, 241, 218, 0.1);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.22), 0 1px 0 rgba(255,255,255,0.05) inset;
-}
-
-/* ── Veil Button Primary ────────────────────────────────────────────────── */
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, var(--color-veil-ember) 0%, #b85c27 100%);
-  color: #fff;
-  font-weight: 600;
-  font-size: 0.9375rem;
-  padding: 0.8rem 1.6rem;
-  border-radius: 0.9rem;
-  border: 1px solid rgba(192, 86, 33, 0.25);
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-  box-shadow: 0 10px 22px rgba(192, 86, 33, 0.18);
-}
-
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(0.98);
-  box-shadow: 0 10px 24px rgba(192, 86, 33, 0.28);
-  transform: translateY(-1px);
-}
-
-.btn-primary:active:not(:disabled) {
-  transform: translateY(0) scale(0.99);
-  box-shadow: 0 4px 12px rgba(192, 86, 33, 0.18);
-}
-
-.btn-primary:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-/* ── Veil Button Ghost ──────────────────────────────────────────────────── */
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: rgba(255,255,255,0.18);
-  color: var(--color-veil-muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-  padding: 0.6rem 0.9rem;
-  border-radius: 9999px;
-  border: 1px solid var(--color-veil-border);
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-
-.btn-ghost:hover {
-  background-color: var(--color-veil-subtle);
-  color: var(--color-veil-ink);
-  border-color: var(--color-veil-muted);
-  transform: translateY(-1px);
-}
-
-/* ── Veil Input ─────────────────────────────────────────────────────────── */
-
-.veil-input {
-  width: 100%;
-  background-color: color-mix(in srgb, var(--color-veil-surface) 92%, transparent);
-  color: var(--color-veil-ink);
-  border: 1px solid var(--color-veil-border);
-  border-radius: 0.875rem;
-  padding: 0.8rem 1rem;
-  font-size: 0.9375rem;
-  font-family: var(--font-sans);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-  outline: none;
-}
-
-.veil-input::placeholder { color: var(--color-veil-muted); opacity: 0.7; }
-
-.veil-input:focus {
-  border-color: var(--color-veil-ember);
-  box-shadow: 0 0 0 3px var(--color-veil-ember-dim);
-}
-
-.veil-input:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ── Veil Textarea ──────────────────────────────────────────────────────── */
-
-.veil-textarea {
-  width: 100%;
-  resize: none;
-  background-color: color-mix(in srgb, var(--color-veil-surface) 92%, transparent);
-  color: var(--color-veil-ink);
-  border: 1px solid var(--color-veil-border);
-  border-radius: 0.875rem;
-  padding: 1rem 1.25rem;
-  font-size: 1rem;
-  font-family: var(--font-sans);
-  line-height: 1.65;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  outline: none;
-}
-
-.veil-textarea::placeholder { color: var(--color-veil-muted); opacity: 0.6; }
-
-.veil-textarea:focus {
-  border-color: var(--color-veil-ember);
-  box-shadow: 0 0 0 3px var(--color-veil-ember-dim);
-}
-
-/* ── Scrollbar (webkit) ─────────────────────────────────────────────────── */
-
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: var(--color-veil-border);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover { background: var(--color-veil-muted); }
